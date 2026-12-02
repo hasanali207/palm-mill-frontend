@@ -1263,7 +1263,7 @@ function ConvertForm({
           />
         </div>
         <div>
-          <label className="ui-label">Delivery fee (XAF)</label>
+          <label className="ui-label">Delivery fees (XAF)</label>
           <input
             type="number"
             min={0}
@@ -1273,7 +1273,7 @@ function ConvertForm({
           />
         </div>
         <div>
-          <label className="ui-label">Promised delivery</label>
+          <label className="ui-label">Promised delivery dates</label>
           <input
             type="date"
             value={promisedDeliveryDate}
