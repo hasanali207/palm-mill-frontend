@@ -26,15 +26,15 @@ export type Action =
   | "quote:assign";
 
 const RULES: Record<Action, UserRole[]> = {
-  "order:create": ["OWNER", "ADMIN", "SALES_REPRESENTATIVE"],
-  "order:cancel": ["OWNER", "ADMIN", "SALES_REPRESENTATIVE"],
+  "order:create": ["OWNER", "ADMIN"],
+  "order:cancel": ["OWNER", "ADMIN"],
   "order:status": ["OWNER", "ADMIN", "PRODUCTION_SUPERVISOR"],
-  "client:write": ["OWNER", "ADMIN", "SALES_REPRESENTATIVE"],
+  "client:write": ["OWNER", "ADMIN"],
   "client:delete": ["OWNER", "ADMIN"],
   "production:write": ["OWNER", "ADMIN", "PRODUCTION_SUPERVISOR"],
   "inventory:write": ["OWNER", "ADMIN", "PRODUCTION_SUPERVISOR"],
   "delivery:manage": ["OWNER", "ADMIN"],
-  "delivery:drive": ["OWNER", "ADMIN", "DELIVERY_STAFF"],
+  "delivery:drive": ["OWNER", "ADMIN"],
   "payment:create": ["OWNER", "ADMIN", "CASHIER", "ACCOUNTANT"],
   "payment:refund": ["OWNER", "ADMIN", "ACCOUNTANT"],
   "user:manage": ["OWNER", "ADMIN"],
