@@ -1,0 +1,103 @@
+name: Palm Mill Frontend CI-CD
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: palm-mill-frontend
+  cancel-in-progress: true
+
+jobs:
+  # ---------------- QUALITY CHECK ----------------
+  quality:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint || true
+
+      - name: Build
+        env:
+          NEXT_PUBLIC_BASE_API: https://usineapi.gilbricelogisticgrp.com
+        run: npm run build
+
+  # ---------------- DOCKER BUILD & PUSH ----------------
+  docker:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: quality
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push frontend
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          build-args: |
+            NEXT_PUBLIC_BASE_API=https://usineapi.gilbricelogisticgrp.com
+          tags: |
+            docker.io/hasadevpro/palm-mill-frontend:latest
+            docker.io/hasadevpro/palm-mill-frontend:${{ github.sha }}
+
+  # ---------------- VPS DEPLOYMENT ----------------
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: docker
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Deploy frontend to VPS
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          envs: DOCKERHUB_USERNAME,DOCKERHUB_TOKEN
+          script: |
+            set -eu
+
+            cd /opt/palm-mill
+
+            printf '%s' "$DOCKERHUB_TOKEN" |
+              docker login docker.io \
+                -u "$DOCKERHUB_USERNAME" --password-stdin
+
+            docker compose -f docker-compose.prod.yaml pull palm-mill-client
+
+            docker compose -f docker-compose.prod.yaml up \
+              -d --no-deps palm-mill-client
