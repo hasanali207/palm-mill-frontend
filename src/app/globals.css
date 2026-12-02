@@ -1,0 +1,885 @@
+/* =====================================================================
+   Palm Oil Mill — Dashboard Design System
+   Tailwind v4 + shadcn-compatible tokens
+   Palm theme: warm ivory / sand surfaces, deep kernel-brown sidebar,
+   palm-fruit red buttons, CPO-amber accents. (Not the Blocks sage/orange.)
+   ===================================================================== */
+
+/* Third-party CSS */
+@import "keen-slider/keen-slider.min.css";
+@import "react-datepicker/dist/react-datepicker.css";
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Brand — palm-fruit red. Use like bg-brand-600, text-brand-700 … */
+  --color-brand-50: #fdf4f2;
+  --color-brand-100: #fbe4df;
+  --color-brand-200: #f5c5ba;
+  --color-brand-300: #ec9c8a;
+  --color-brand-400: #de6f58;
+  --color-brand-500: #c94e35;
+  --color-brand-600: #b33b23;
+  --color-brand-700: #93301d;
+  --color-brand-800: #79291c;
+  --color-brand-900: #64251b;
+  --color-brand-950: #36100a;
+
+  /* Accent — crude-palm-oil amber */
+  --color-gold-50: #fffaeb;
+  --color-gold-100: #fef0c7;
+  --color-gold-200: #fde08a;
+  --color-gold-300: #fbcb4d;
+  --color-gold-400: #f5b324;
+  --color-gold-500: #e0950b;
+  --color-gold-600: #bd7306;
+  --color-gold-700: #965409;
+
+  /*
+   * Warm stone neutrals. Every page uses slate-* / gray-* for text and
+   * borders, so re-pointing these scales re-tints the whole app without
+   * touching any page.
+   */
+  --color-slate-50: #faf8f5;
+  --color-slate-100: #f3efe9;
+  --color-slate-200: #e7e0d6;
+  --color-slate-300: #d4c9ba;
+  --color-slate-400: #a8998a;
+  --color-slate-500: #7a6b5d;
+  --color-slate-600: #5e5146;
+  --color-slate-700: #463c34;
+  --color-slate-800: #2f2823;
+  --color-slate-900: #1f1a16;
+  --color-slate-950: #130f0c;
+
+  --color-gray-50: #faf8f5;
+  --color-gray-100: #f3efe9;
+  --color-gray-200: #e7e0d6;
+  --color-gray-300: #d4c9ba;
+  --color-gray-400: #a8998a;
+  --color-gray-500: #7a6b5d;
+  --color-gray-600: #5e5146;
+  --color-gray-700: #463c34;
+  --color-gray-800: #2f2823;
+  --color-gray-900: #1f1a16;
+  --color-gray-950: #130f0c;
+
+  /* Status colours — softened, earthy versions */
+  --color-emerald-50: #f1f6ec;
+  --color-emerald-100: #dcebd0;
+  --color-emerald-400: #79a35a;
+  --color-emerald-500: #5b8a3c;
+  --color-emerald-600: #4d7c3a;
+  --color-emerald-700: #3d6330;
+  --color-rose-50: #fbf0ec;
+  --color-rose-100: #f5dcd3;
+  --color-green-50: #f1f6ec;
+  --color-green-100: #dcebd0;
+  --color-green-500: #5b8a3c;
+  --color-green-600: #4d7c3a;
+  --color-green-700: #3d6330;
+  --color-orange-50: #fffaeb;
+  --color-orange-100: #fef0c7;
+  --color-orange-200: #fde08a;
+  --color-orange-600: #bd7306;
+  --color-orange-700: #965409;
+  --color-cyan-50: #ebf8f7;
+  --color-cyan-700: #0d6f6a;
+  --color-rose-400: #d0705d;
+  --color-rose-500: #b33b23;
+  --color-rose-600: #93301d;
+  --color-rose-700: #79291c;
+  --color-red-50: #fbf0ec;
+  --color-red-600: #93301d;
+  --color-red-700: #79291c;
+  --color-amber-50: #fcf5e8;
+  --color-amber-100: #f7e6c4;
+  --color-amber-400: #d9a23f;
+  --color-amber-500: #c88a2b;
+  --color-amber-600: #b7791f;
+  --color-amber-700: #96611a;
+  --color-amber-800: #774d17;
+  --color-sky-50: #ebf8f7;
+  --color-sky-100: #cdeeec;
+  --color-sky-400: #3fbab3;
+  --color-sky-500: #14a39b;
+  --color-sky-600: #0e8a83;
+  --color-sky-700: #0d6f6a;
+  --color-violet-50: #f4f1f6;
+  --color-violet-100: #e6deeb;
+  --color-violet-400: #9a84ab;
+  --color-violet-500: #7d6590;
+  --color-violet-600: #6a5479;
+  --color-violet-700: #574564;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --shadow-card: 0 1px 2px rgb(31 26 22 / 0.05), 0 1px 3px rgb(31 26 22 / 0.04);
+  --shadow-pop:
+    0 16px 32px -14px rgb(31 26 22 / 0.22), 0 4px 10px -4px rgb(31 26 22 / 0.08);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Palm palette */
+  --palm-ivory: #faf6ef; /* page */
+  --palm-sand: #f1e6d6; /* table head, soft fills */
+  --palm-husk: #e4d3bc; /* borders, active items */
+  --palm-oil: #f5b324; /* CPO amber */
+  --palm-red: #b33b23; /* ripe fruit — actions */
+  --kernel: #2a1a12; /* anchor: sidebar, headings */
+  --kernel-2: #1c110b;
+
+  --background: #f6f1e9;
+  --foreground: #1f1a16;
+
+  --card: #ffffff;
+  --card-foreground: #1f1a16;
+
+  --popover: #ffffff;
+  --popover-foreground: #1f1a16;
+
+  /* Palm red is the action colour (matches the website) */
+  --primary: #b33b23;
+  --primary-hover: #93301d;
+  --primary-soft: #fdf4f2;
+  --primary-foreground: #ffffff;
+
+  --secondary: #2a1a12;
+  --secondary-foreground: #ffffff;
+
+  --accent: #f5b324;
+  --accent-foreground: #2a1a12;
+
+  --muted: #f3efe9;
+  --muted-foreground: #7a6b5d;
+
+  --destructive: #a12a1c;
+  --destructive-foreground: #ffffff;
+
+  --border: #e7e0d6;
+  --input: #d9cdbd;
+  --ring: #b33b23;
+
+  /* Charts */
+  --chart-1: #b33b23;
+  --chart-2: #f5b324;
+  --chart-3: #5b8a3c;
+  --chart-4: #8a5a3b;
+  --chart-5: #e4d3bc;
+
+  /* Sidebar — deep kernel brown */
+  --sidebar: #2a1a12;
+  --sidebar-2: #1c110b;
+  --sidebar-foreground: #f1e6d9;
+  --sidebar-primary: #f5b324;
+  --sidebar-primary-foreground: #2a1a12;
+  --sidebar-accent: #3d281c;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #44301f;
+  --sidebar-ring: #f5b324;
+
+  /* Banner — ivory → pale amber, dark text */
+  --banner-from: #f3e6d4;
+  --banner-via: #faf4ea;
+  --banner-to: #fdefcc;
+  --banner-border: #e4d3bc;
+  --banner-text: #1f1a16;
+  --banner-title: #3a2317;
+  --banner-muted: #5e5146;
+  --banner-grid: 58 35 23;
+  --surface-dark: #2a1a12;
+  --surface-dark-2: #3d281c;
+
+  /* Table — sand head with a palm-red rule */
+  --table-head: #f6ede1;
+  --table-head-2: #f1e6d6;
+  --table-head-text: #3a2317;
+  --table-head-divider: rgb(58 35 23 / 0.14);
+  --table-rule: #b33b23;
+  --table-zebra: #fcfaf6;
+  --table-line: #efe7dc;
+  --table-hover: #fff7e6;
+}
+
+.dark {
+  --background: #14100d;
+  --foreground: #f1e9e0;
+
+  --card: #1e1713;
+  --card-foreground: #f1e9e0;
+
+  --popover: #1e1713;
+  --popover-foreground: #f1e9e0;
+
+  --primary: #d9583c;
+  --primary-hover: #e4715a;
+  --primary-soft: #2e1812;
+  --primary-foreground: #ffffff;
+
+  --secondary: #3d281c;
+  --secondary-foreground: #ffffff;
+
+  --accent: #f5b324;
+  --accent-foreground: #2a1a12;
+
+  --muted: #261d18;
+  --muted-foreground: #a8998a;
+
+  --destructive: #e0614a;
+  --destructive-foreground: #ffffff;
+
+  --border: #33271f;
+  --input: #3d3027;
+  --ring: #d9583c;
+
+  --chart-1: #d9583c;
+  --chart-2: #f5b324;
+  --chart-3: #79a35a;
+  --chart-4: #b07a55;
+  --chart-5: #5e5146;
+
+  --sidebar: #1c120c;
+  --sidebar-2: #120b07;
+  --sidebar-foreground: #ecdfd2;
+  --sidebar-primary: #f5b324;
+  --sidebar-primary-foreground: #2a1a12;
+  --sidebar-accent: #33231a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #33231a;
+  --sidebar-ring: #f5b324;
+
+  --banner-from: #2e1d14;
+  --banner-via: #2a1e17;
+  --banner-to: #33260f;
+  --banner-border: #44301f;
+  --banner-text: #f1e9e0;
+  --banner-title: #ffffff;
+  --banner-muted: #cdbcab;
+  --banner-grid: 255 255 255;
+  --surface-dark: #1c120c;
+  --surface-dark-2: #33231a;
+
+  --table-head: #2a201a;
+  --table-head-2: #251c17;
+  --table-head-text: #ecdccb;
+  --table-head-divider: rgb(236 220 203 / 0.14);
+  --table-rule: #d9583c;
+  --table-zebra: #221a15;
+  --table-line: #33271f;
+  --table-hover: #2e2416;
+}
+
+/* =====================================================================
+   BASE
+   ===================================================================== */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv11", "ss01";
+  }
+  button,
+  a,
+  [role="button"] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 18%, transparent);
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--primary);
+  }
+  /* number inputs: hide spinners for a cleaner look */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+/* =====================================================================
+   COMPONENTS  (use these classes everywhere for a consistent UI)
+   ===================================================================== */
+@layer components {
+  /* ---------- Form controls ---------- */
+  .ui-label {
+    @apply mb-1.5 block text-[13px] font-medium text-slate-700 dark:text-slate-300;
+  }
+  .ui-label-required::after {
+    content: " *";
+    @apply text-rose-500;
+  }
+  .ui-hint {
+    @apply mt-1.5 text-xs text-slate-500;
+  }
+  .ui-error-text {
+    @apply mt-1.5 text-xs font-medium text-rose-600;
+  }
+
+  .ui-input {
+    @apply block w-full min-h-11 rounded-lg border border-input bg-card px-3.5 py-2.5
+      text-sm text-slate-900 shadow-[inset_0_1px_1px_rgb(31_26_22/0.03)]
+      outline-none transition-[border-color,box-shadow,background-color] duration-150
+      placeholder:text-slate-400
+      hover:border-slate-400/70
+      focus:border-primary focus:bg-card focus:ring-[3px] focus:ring-primary/15
+      disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-500
+      aria-[invalid=true]:border-rose-400 aria-[invalid=true]:focus:ring-rose-500/12
+      dark:bg-card dark:text-slate-100 dark:hover:border-slate-500 dark:focus:bg-card;
+  }
+  .ui-input-sm {
+    @apply min-h-9 rounded-lg px-3 py-1.5 text-[13px];
+  }
+  textarea.ui-input {
+    @apply min-h-24 resize-y leading-relaxed;
+  }
+  select.ui-input {
+    @apply cursor-pointer appearance-none pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%237a6b5d' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.8rem center;
+    background-size: 1.1rem;
+  }
+  input[type="date"].ui-input,
+  input[type="datetime-local"].ui-input,
+  input[type="month"].ui-input {
+    @apply cursor-pointer;
+  }
+  input[type="date"].ui-input::-webkit-calendar-picker-indicator,
+  input[type="datetime-local"].ui-input::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+    cursor: pointer;
+  }
+  input[type="file"].ui-input {
+    @apply cursor-pointer py-2 file:mr-3 file:rounded-md file:border-0 file:bg-primary-soft file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-primary;
+  }
+
+  /* input with leading icon: wrap in .ui-input-group and put icon in .ui-input-icon */
+  .ui-input-group {
+    @apply relative;
+  }
+  .ui-input-group > .ui-input {
+    @apply pl-10;
+  }
+  .ui-input-icon {
+    @apply pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400;
+  }
+
+  /* ---------- Buttons ---------- */
+  .ui-btn {
+    @apply inline-flex min-h-10 select-none items-center justify-center gap-2 whitespace-nowrap
+      rounded-lg px-4 py-2 text-sm font-semibold
+      transition-[background-color,border-color,color,box-shadow,transform] duration-150
+      focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20
+      active:translate-y-px
+      disabled:pointer-events-none disabled:opacity-50;
+  }
+  .ui-btn-sm {
+    @apply min-h-8 rounded-lg px-3 py-1.5 text-xs;
+  }
+  .ui-btn-lg {
+    @apply min-h-12 px-6 text-[15px];
+  }
+  .ui-btn-icon {
+    @apply min-h-9 w-9 px-0;
+  }
+  .ui-btn-primary {
+    @apply bg-primary text-white shadow-[0_6px_14px_-8px_rgb(179_59_35/0.7)] hover:bg-primary-hover;
+  }
+  .ui-btn-accent {
+    @apply bg-secondary text-white hover:bg-slate-800 focus-visible:ring-slate-500/30;
+  }
+  .ui-btn-secondary {
+    @apply border border-slate-300/80 bg-card text-slate-700 shadow-[0_1px_2px_rgb(31_26_22/0.05)] hover:border-primary/40 hover:text-primary hover:bg-primary-soft dark:border-border dark:text-slate-200;
+  }
+  .ui-btn-soft {
+    @apply bg-primary-soft text-primary hover:bg-brand-100;
+  }
+  .ui-btn-ghost {
+    @apply text-slate-600 hover:bg-slate-100 hover:text-slate-900;
+  }
+  .ui-btn-danger {
+    @apply bg-rose-600 text-white hover:bg-rose-700 focus-visible:ring-rose-500/25;
+  }
+  .ui-btn-danger-soft {
+    @apply bg-rose-50 text-rose-700 hover:bg-rose-100 focus-visible:ring-rose-500/20;
+  }
+
+  /* ---------- Page banner (ivory → pale amber) ---------- */
+  .ui-banner {
+    @apply relative isolate overflow-hidden rounded-xl border border-(--banner-border) bg-(--banner-via) px-5 py-6 text-(--banner-text) shadow-[0_14px_30px_-22px_rgb(58_35_23/0.4)] sm:px-8 sm:py-7;
+    background-image:
+      radial-gradient(
+        50% 140% at 100% 0%,
+        rgb(245 179 36 / 0.16),
+        transparent 60%
+      ),
+      radial-gradient(
+        45% 120% at 0% 100%,
+        rgb(255 255 255 / 0.55),
+        transparent 70%
+      ),
+      linear-gradient(
+        115deg,
+        var(--banner-from),
+        var(--banner-via) 50%,
+        var(--banner-to)
+      );
+  }
+  .ui-banner::before {
+    content: "";
+    @apply pointer-events-none absolute inset-0 -z-10 opacity-[0.07];
+    background-image:
+      linear-gradient(rgb(var(--banner-grid)) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--banner-grid)) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: linear-gradient(to left, black, transparent 70%);
+  }
+  .ui-banner::after {
+    content: "";
+    @apply pointer-events-none absolute inset-y-6 left-0 -z-10 w-[3px] rounded-r-full bg-primary;
+  }
+  .ui-banner-eyebrow {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-white/70 px-3 py-1 text-[11px] font-semibold tracking-[0.08em] text-brand-700 uppercase;
+  }
+  .ui-banner-title {
+    @apply mt-3 text-2xl font-extrabold tracking-tight text-(--banner-title) sm:text-[30px];
+  }
+  .ui-banner-desc {
+    @apply mt-1.5 max-w-2xl text-sm leading-relaxed text-(--banner-muted);
+  }
+  .ui-btn-banner {
+    @apply border border-(--banner-border) bg-white/80 text-(--banner-title) hover:border-primary/50 hover:bg-white hover:text-primary focus-visible:ring-primary/25;
+  }
+  .ui-btn-banner-solid {
+    @apply bg-primary text-white shadow-[0_8px_18px_-8px_rgb(179_59_35/0.7)] hover:bg-primary-hover focus-visible:ring-primary/40;
+  }
+
+  /* ---------- Workspace: main column + right summary rail ---------- */
+  .ui-workspace {
+    @apply grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_272px];
+  }
+  .ui-main {
+    @apply min-w-0 space-y-6;
+  }
+  .ui-aside {
+    @apply grid gap-3 sm:grid-cols-2 xl:sticky xl:top-6 xl:order-none xl:grid-cols-1;
+  }
+  .ui-aside-title {
+    @apply hidden px-1 text-[11px] font-semibold tracking-[0.12em] text-slate-500 uppercase xl:block;
+  }
+
+  /* 4 inputs per row on wide screens */
+  .ui-form-grid {
+    @apply grid gap-x-4 gap-y-4 sm:grid-cols-2 xl:grid-cols-4;
+  }
+  .ui-form-actions {
+    @apply mt-5 flex flex-col-reverse gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between;
+  }
+
+  /* ---------- Stat tile (used in the right rail) ---------- */
+  .ui-stat {
+    @apply relative flex items-center gap-4 overflow-hidden rounded-xl border border-border bg-card p-4 shadow-(--shadow-card) transition-shadow hover:shadow-(--shadow-pop);
+  }
+  .ui-stat[style*="#3b673d"]::before,
+  .ui-stat[style*="#0f6b3e"]::before {
+    background: var(--primary);
+  }
+  .ui-stat::before {
+    content: "";
+    @apply absolute inset-y-0 left-0 w-[3px] bg-(--stat-color,var(--primary));
+  }
+
+  /* ---------- Surfaces ---------- */
+  .ui-card {
+    @apply rounded-xl border border-border bg-card shadow-(--shadow-card);
+  }
+  .ui-card-header {
+    @apply flex items-center justify-between gap-3 border-b border-border px-5 py-4;
+  }
+  .ui-card-title {
+    @apply text-[15px] font-semibold tracking-tight text-slate-900 dark:text-slate-100;
+  }
+  .ui-card-subtitle {
+    @apply mt-0.5 text-[13px] text-slate-500;
+  }
+
+  .ui-page {
+    @apply mx-auto w-full max-w-[1600px] space-y-6 px-4 py-6 sm:px-6 lg:px-8 lg:py-8;
+  }
+  .ui-page-eyebrow {
+    @apply mb-2 inline-flex items-center gap-2 rounded-full border border-brand-200 bg-primary-soft px-3 py-1 text-xs font-semibold text-brand-700;
+  }
+  .ui-page-title {
+    @apply text-2xl font-extrabold tracking-tight text-slate-900 sm:text-[30px] dark:text-white;
+  }
+  .ui-page-desc {
+    @apply mt-1 text-sm text-slate-500;
+  }
+
+  /* ---------- Tables ---------- */
+  .ui-table-wrap {
+    @apply overflow-x-auto;
+  }
+  .ui-table {
+    @apply w-full text-left text-sm;
+  }
+  .ui-table thead {
+    @apply text-[11px] font-semibold uppercase tracking-wider;
+  }
+  .ui-table thead th {
+    @apply border-b border-border px-4 py-3 font-semibold whitespace-nowrap first:pl-5 last:pr-5;
+  }
+  .ui-table tbody tr {
+    @apply border-b border-slate-100 transition-colors last:border-0 hover:bg-brand-50/40 dark:border-border;
+  }
+  .ui-table tbody td {
+    @apply px-4 py-3.5 align-middle first:pl-5 last:pr-5;
+  }
+
+  /* ---------- Badges ---------- */
+  .ui-badge {
+    @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset;
+  }
+  .ui-badge-success {
+    @apply bg-emerald-50 text-emerald-700 ring-emerald-600/20;
+  }
+  .ui-badge-warning {
+    @apply bg-amber-50 text-amber-800 ring-amber-600/20;
+  }
+  .ui-badge-danger {
+    @apply bg-rose-50 text-rose-700 ring-rose-600/20;
+  }
+  .ui-badge-info {
+    @apply bg-sky-50 text-sky-700 ring-sky-600/25;
+  }
+  .ui-badge-neutral {
+    @apply bg-slate-100 text-slate-700 ring-slate-500/20;
+  }
+  .ui-badge-brand {
+    @apply bg-primary-soft text-brand-700 ring-brand-500/25;
+  }
+
+  /* ---------- Modal ---------- */
+  .ui-overlay {
+    @apply fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-[2px];
+  }
+  .ui-modal {
+    @apply w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-(--shadow-pop);
+  }
+
+  /* ---------- Tabs / segmented ---------- */
+  .ui-tabs {
+    @apply inline-flex flex-wrap gap-1 rounded-lg border border-border bg-card p-1 shadow-(--shadow-card);
+  }
+  .ui-tab {
+    @apply inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900;
+  }
+  .ui-tab[data-active="true"] {
+    @apply bg-primary text-white shadow-sm hover:bg-primary hover:text-white;
+  }
+
+  /* ---------- Misc ---------- */
+  .ui-divider {
+    @apply h-px w-full bg-border;
+  }
+  .ui-skeleton {
+    @apply animate-pulse rounded-md bg-slate-200/70;
+  }
+  .ui-empty {
+    @apply flex flex-col items-center justify-center gap-2 px-6 py-14 text-center text-sm text-slate-500;
+  }
+  .ui-stat-icon {
+    @apply grid h-11 w-11 shrink-0 place-items-center rounded-xl;
+  }
+}
+
+/* =====================================================================
+   UTILITIES / LEGACY
+   ===================================================================== */
+html,
+body {
+  overflow-x: hidden;
+}
+
+.embla__container {
+  display: flex;
+  flex-direction: column;
+}
+
+.embla__slide {
+  min-height: 80px; /* প্রতিটি স্লাইডের উচ্চতা */
+}
+
+/* Thin themed scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--primary) 45%, transparent);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 0.12);
+  border-radius: 9999px;
+}
+
+/* react-datepicker → match ui-input + brand */
+.react-datepicker-wrapper {
+  width: 100%;
+}
+.react-datepicker {
+  font-family: inherit !important;
+  border-color: var(--border) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-pop);
+  overflow: hidden;
+}
+.react-datepicker__header {
+  background: var(--primary-soft) !important;
+  border-bottom-color: var(--border) !important;
+}
+.react-datepicker__day--selected,
+.react-datepicker__day--keyboard-selected,
+.react-datepicker__day--in-range {
+  background: var(--primary) !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+}
+.react-datepicker__day:hover {
+  border-radius: 8px !important;
+}
+
+/* =====================================================================
+   TABLES — one professional "manifest" look for every table in a card
+   (unlayered on purpose so it wins over per-page utility classes)
+   ===================================================================== */
+:where(.ui-card, .ui-table-wrap) table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Heading: light sand bar with an orange rule ---- */
+:where(.ui-card, .ui-table-wrap) table thead tr {
+  background: linear-gradient(180deg, var(--table-head), var(--table-head-2));
+}
+:where(.ui-card, .ui-table-wrap) table thead th {
+  color: var(--table-head-text);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
+  border: 0;
+  border-bottom: 2px solid var(--table-rule);
+  position: relative;
+}
+:where(.ui-card, .ui-table-wrap) table thead th + th::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 32%;
+  bottom: 32%;
+  width: 1px;
+  background: var(--table-head-divider);
+}
+:where(.ui-card, .ui-table-wrap) table thead th :is(button, a, span, svg, div) {
+  color: inherit;
+}
+:where(.ui-card, .ui-table-wrap) table thead th :is(button, a):hover {
+  color: var(--primary);
+}
+:where(.ui-card, .ui-table-wrap) table thead th:first-child {
+  border-top-left-radius: 8px;
+}
+:where(.ui-card, .ui-table-wrap) table thead th:last-child {
+  border-top-right-radius: 8px;
+}
+
+/* ---- Cell spacing ---- */
+:where(.ui-card, .ui-table-wrap) table thead th,
+:where(.ui-card, .ui-table-wrap) table tbody td {
+  padding-left: 0.9rem;
+  padding-right: 0.9rem;
+}
+:where(.ui-card, .ui-table-wrap) table thead th:first-child,
+:where(.ui-card, .ui-table-wrap) table tbody td:first-child {
+  padding-left: 1.25rem;
+}
+:where(.ui-card, .ui-table-wrap) table thead th:last-child,
+:where(.ui-card, .ui-table-wrap) table tbody td:last-child {
+  padding-right: 1.25rem;
+}
+
+/* ---- Rows: warm ivory zebra, hairline separators ---- */
+:where(.ui-card, .ui-table-wrap) table tbody td {
+  vertical-align: middle;
+  white-space: nowrap; /* one line per row — tables scroll sideways when needed */
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
+  color: var(--color-slate-700);
+  border-bottom: 1px solid var(--table-line);
+  transition:
+    background-color 120ms ease,
+    box-shadow 120ms ease;
+}
+:where(.ui-card, .ui-table-wrap) table tbody tr:nth-child(odd) td {
+  background: var(--card);
+}
+:where(.ui-card, .ui-table-wrap) table tbody tr:nth-child(even) td {
+  background: var(--table-zebra);
+}
+:where(.ui-card, .ui-table-wrap) table tbody tr:last-child td {
+  border-bottom: 0;
+}
+/* first column reads like a reference number */
+:where(.ui-card, .ui-table-wrap) table tbody td:first-child {
+  font-weight: 600;
+  color: var(--color-slate-900);
+}
+
+/* hover: warm highlight with a copper marker on the left */
+:where(.ui-card, .ui-table-wrap) table tbody tr:hover td {
+  background: var(--table-hover);
+}
+:where(.ui-card, .ui-table-wrap) table tbody tr:hover td:first-child {
+  box-shadow: inset 3px 0 0 var(--table-rule);
+}
+
+/* empty / loading rows (single cell spanning the table) */
+:where(.ui-card, .ui-table-wrap) table tbody td[colspan] {
+  white-space: normal;
+  padding-top: 2.75rem;
+  padding-bottom: 2.75rem;
+  text-align: center;
+  background: var(--card) !important;
+  box-shadow: none !important;
+  color: var(--color-slate-500);
+  font-weight: 400;
+  border-bottom: 0;
+}
+
+/* last column (usually actions) stays visible when the table scrolls sideways */
+:where(.ui-card, .ui-table-wrap) table thead th:last-child,
+:where(.ui-card, .ui-table-wrap) table tbody td:last-child {
+  position: sticky;
+  right: 0;
+  z-index: 1;
+}
+:where(.ui-card, .ui-table-wrap) table thead th:last-child {
+  background: var(--table-head-2);
+}
+:where(.ui-card, .ui-table-wrap) table tbody td:last-child,
+:where(.ui-card, .ui-table-wrap) table tbody tr:hover td:last-child {
+  box-shadow: -10px 0 12px -12px rgb(31 26 22 / 0.3);
+}
+.dark :where(.ui-card, .ui-table-wrap) table tbody td:first-child {
+  color: var(--color-slate-100);
+}
+
+/* =====================================================================
+   THEME OVERRIDES (sidebar gradient, banner icon)
+   ===================================================================== */
+/* sidebar: kernel-brown gradient */
+aside .bg-sidebar,
+.bg-sidebar {
+  background-image:
+    radial-gradient(120% 40% at 0% 0%, rgb(245 179 36 / 0.12), transparent 60%),
+    linear-gradient(180deg, var(--sidebar), var(--sidebar-2));
+}
+.bg-sidebar .sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 0.18);
+}
+/* icon square in the page banner */
+.ui-banner .text-gold-300 {
+  color: var(--primary);
+}
+.ui-banner [class*="bg-white/[0.07]"] {
+  background-color: rgb(255 255 255 / 0.85);
+  box-shadow:
+    inset 0 0 0 1px var(--banner-border),
+    0 6px 14px -10px rgb(58 35 23 / 0.45);
+}
+.dark .ui-banner [class*="bg-white/[0.07]"] {
+  background-color: rgb(255 255 255 / 0.06);
+}
+/* banner on light background: any plain white text inside turns brown */
+.ui-banner
+  .text-white:not(.ui-btn-banner-solid):not(.ui-btn-primary):not(
+    [class*="bg-"]
+  ) {
+  color: var(--banner-title);
+}
