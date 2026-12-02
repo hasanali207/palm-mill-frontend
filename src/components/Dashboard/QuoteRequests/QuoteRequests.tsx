@@ -1253,7 +1253,7 @@ function ConvertForm({
 
       <div className="mt-4 grid gap-4 sm:grid-cols-3">
         <div>
-          <label className="ui-label">Discount Price (XAF)</label>
+          <label className="ui-label">Discount Prices (XAF)</label>
           <input
             type="number"
             min={0}
