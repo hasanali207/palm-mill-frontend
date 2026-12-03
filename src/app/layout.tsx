@@ -1,6 +1,6 @@
 import { LanguageProvider } from "@/components/Homepages/LanguageProvider";
 import Providers from "@/providers/Providers";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -14,66 +14,78 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// ==========================================================
+// SITE — change these two in .env, not here
+//   NEXT_PUBLIC_MILL_NAME=Gilbrice Palm Oil Mill
+//   NEXT_PUBLIC_SITE_URL=https://mill.your-domain.com
+// ==========================================================
+const MILL_NAME = process.env.NEXT_PUBLIC_MILL_NAME || "Gilbrice Palm Oil Mill";
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://mill.your-domain.com";
+
+const TITLE = `${MILL_NAME} | Crude Palm Oil & Fresh Fruit Buying in Cameroon`;
+const DESCRIPTION = `${MILL_NAME} buys fresh fruit bunches from local farmers and produces crude palm oil, palm kernels and by-products in Cameroon. Open weighing, receipts by WhatsApp or SMS, payment by cash, mobile money or bank.`;
+
 export const metadata: Metadata = {
   title: {
-    default: "Gilbrice Blocks | Quality Concrete Blocks in Cameroon",
-    template: "%s | Gilbrice Blocks",
+    default: TITLE,
+    template: `%s | ${MILL_NAME}`,
   },
 
-  description:
-    "Gilbrice Blocks manufactures and supplies quality concrete blocks for residential, commercial, and construction projects in Cameroon. Request a quote for block orders, production, and delivery.",
+  description: DESCRIPTION,
 
-  applicationName: "Gilbrice Blocks",
+  applicationName: MILL_NAME,
 
   keywords: [
-    "Gilbrice Blocks",
-    "Concrete Blocks Cameroon",
-    "Concrete Block Manufacturer",
-    "Cement Blocks",
-    "Construction Materials Cameroon",
-    "Hollow Concrete Blocks",
-    "Solid Concrete Blocks",
-    "Building Blocks",
-    "Concrete Block Supplier",
-    "Block Production",
-    "Block Delivery",
-    "Construction Materials Supplier",
-    "Cameroon Construction",
+    MILL_NAME,
+    "palm oil mill Cameroon",
+    "crude palm oil",
+    "CPO Cameroon",
+    "huile de palme brute",
+    "huilerie Cameroun",
+    "fresh fruit bunches",
+    "FFB price",
+    "prix des régimes",
+    "palm kernels",
+    "palmistes",
+    "palm oil drums",
+    "palm oil supplier Cameroon",
   ],
 
-  authors: [{ name: "Gilbrice Blocks" }],
-  creator: "Gilbrice Blocks",
-  publisher: "Gilbrice Blocks",
+  authors: [{ name: MILL_NAME }],
+  creator: MILL_NAME,
+  publisher: MILL_NAME,
 
-  metadataBase: new URL("https://blocks.gilbricelogisticgrp.com"),
+  metadataBase: new URL(SITE_URL),
 
   alternates: {
     canonical: "/",
   },
 
   openGraph: {
-    title: "Gilbrice Blocks | Quality Concrete Blocks in Cameroon",
+    title: TITLE,
     description:
-      "Your trusted partner for concrete block manufacturing, construction materials, order management, and delivery in Cameroon.",
-    url: "https://blocks.gilbricelogisticgrp.com",
-    siteName: "Gilbrice Blocks",
+      "Fresh fruit bought from local farmers, pressed the same day into crude palm oil and kernels. Ask for a price by WhatsApp.",
+    url: SITE_URL,
+    siteName: MILL_NAME,
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Gilbrice Blocks - Concrete Block Manufacturing",
+        alt: `${MILL_NAME} — the mill and its oil tanks beside the palm plantation`,
       },
     ],
     locale: "en_US",
+    alternateLocale: ["fr_FR"],
     type: "website",
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Gilbrice Blocks | Quality Concrete Blocks",
+    title: `${MILL_NAME} | Crude Palm Oil in Cameroon`,
     description:
-      "Quality concrete blocks for construction projects in Cameroon. Contact Gilbrice Blocks for orders and delivery.",
+      "Crude palm oil, palm kernels and fresh fruit buying in Cameroon. Contact us by WhatsApp for prices.",
     images: ["/og-image.jpg"],
   },
 
@@ -87,13 +99,18 @@ export const metadata: Metadata = {
   },
 };
 
+// phone address bar matches the light sage header
+export const viewport: Viewport = {
+  themeColor: "#EAF1F1",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.className} ${geistMono.variable} antialiased transition-colors duration-300`}
       >
